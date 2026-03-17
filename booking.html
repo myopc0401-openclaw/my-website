@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上預約 - 職人洗衣</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>職人洗衣</h1>
+            <ul>
+                <li><a href="index.html">首頁</a></li>
+                <li><a href="services.html">服務介紹</a></li>
+                <li><a href="booking.html">線上預約</a></li>
+                <li><a href="#">常見問題</a></li>
+                <li><a href="#">聯絡我們</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="booking-form">
+            <h2>預約您的寢具潔淨服務</h2>
+            <form action="confirmation.html" method="GET">
+                <h3>1. 顧客基本資料</h3>
+                <label for="name">姓名 <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="phone">電話 <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+
+                <label for="address">地址 <span class="required">*</span></label>
+                <input type="text" id="address" name="address" required>
+
+                <h3>2. 服務項目選擇</h3>
+                <div class="item-selection">
+                    <label for="item1">單人被 (500元)</label>
+                    <input type="number" id="item1" name="single_quilt" value="0" min="0">
+                </div>
+                <div class="item-selection">
+                    <label for="item2">雙人被 (700元)</label>
+                    <input type="number" id="item2" name="double_quilt" value="0" min="0">
+                </div>
+                <div class="item-selection">
+                    <label for="item3">床單組 (400元)</label>
+                    <input type="number" id="item3" name="bed_sheet_set" value="0" min="0">
+                </div>
+                <div class="item-selection">
+                    <label for="item4">枕頭 (150元)</label>
+                    <input type="number" id="item4" name="pillow" value="0" min="0">
+                </div>
+                
+                <label for="special_requests">特殊需求 (針對特定污漬、過敏體質洗劑需求等)</label>
+                <textarea id="special_requests" name="special_requests" rows="4"></textarea>
+
+                <h3>3. 收送方式選擇</h3>
+                <div class="shipping-option">
+                    <input type="radio" id="pickup_store" name="shipping_method" value="store" checked>
+                    <label for="pickup_store">超商寄件/取件</label>
+                    <p class="hint">請於下方選擇送件及取件超商門市。</p>
+                    <label for="dropoff_store">選擇送件超商</label>
+                    <input type="text" id="dropoff_store" name="dropoff_store" placeholder="搜尋或輸入超商名稱/地址">
+                    <label for="pickup_store_return">選擇取件超商</label>
+                    <input type="text" id="pickup_store_return" name="pickup_store_return" placeholder="搜尋或輸入超商名稱/地址">
+                    <label for="dropoff_date">預計送件日期/時間範圍</label>
+                    <input type="datetime-local" id="dropoff_date" name="dropoff_date">
+                </div>
+
+                <div class="shipping-option">
+                    <input type="radio" id="door_to_door" name="shipping_method" value="door">
+                    <label for="door_to_door">到府收送 (林口地區免運，其他地區加價)</label>
+                    <p class="hint">林口區享自營配送免運優惠，其他區域將產生物流費用，詳細費用請於提交後顯示。</p>
+                    <label for="door_pickup_date">選擇收件日期/時段</label>
+                    <input type="datetime-local" id="door_pickup_date" name="door_pickup_date">
+                    <label for="door_return_date">選擇送回日期/時段</label>
+                    <input type="datetime-local" id="door_return_date" name="door_return_date">
+                </div>
+
+                <h3>4. 訂單試算與確認</h3>
+                <p>服務費用：<span id="service_cost">0</span> 元</p>
+                <p>物流費用：<span id="shipping_cost">0</span> 元</p>
+                <p class="total-cost">總計金額：<span id="total_cost">0</span> 元</p>
+
+                <div class="payment-options">
+                    <label>支付方式:</label><br>
+                    <input type="radio" id="pay_credit_card" name="payment_method" value="credit_card" checked>
+                    <label for="pay_credit_card">信用卡</label><br>
+                    <input type="radio" id="pay_line_pay" name="payment_method" value="line_pay">
+                    <label for="pay_line_pay">LINE Pay</label><br>
+                    <input type="radio" id="pay_atm" name="payment_method" value="atm">
+                    <label for="pay_atm">ATM轉帳</label>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="agree_terms" name="agree_terms" required>
+                    <label for="agree_terms">我已閱讀並同意 <a href="#">服務條款</a> 與 <a href="#">隱私權政策</a> <span class="required">*</span></label>
+                </div>
+
+                <button type="submit" class="button">提交訂單</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 職人洗衣. All rights reserved.</p>
+    </footer>
+    <script>
+        // Basic client-side calculation (for concept only, actual logic would be server-side)
+        const itemPrices = {
+            single_quilt: 500,
+            double_quilt: 700,
+            bed_sheet_set: 400,
+            pillow: 150
+        };
+
+        function calculateCosts() {
+            let serviceCost = 0;
+            for (const item in itemPrices) {
+                const quantity = parseInt(document.querySelector(`input[name='${item}']`).value) || 0;
+                serviceCost += itemPrices[item] * quantity;
+            }
+
+            // For demonstration, shipping cost is fixed or based on a simple rule
+            let shippingCost = 0;
+            const address = document.getElementById('address').value;
+            // Simple check for '林口' in address - a real system would use geocoding
+            if (document.getElementById('door_to_door').checked && !address.includes('林口')) {
+                 // Placeholder for actual shipping calculation in a real system
+                shippingCost = 150; // Example flat rate for outside Linkou for door-to-door
+            } else if (document.getElementById('pickup_store').checked) {
+                shippingCost = 60; // Example flat rate for store-to-store
+            }
+            
+            document.getElementById('service_cost').innerText = serviceCost;
+            document.getElementById('shipping_cost').innerText = shippingCost;
+            document.getElementById('total_cost').innerText = serviceCost + shippingCost;
+        }
+
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('change', calculateCosts);
+        });
+        document.querySelectorAll('input[name="shipping_method"]').forEach(input => {
+            input.addEventListener('change', calculateCosts);
+        });
+        document.getElementById('address').addEventListener('input', calculateCosts);
+
+        // Initial calculation
+        calculateCosts();
+
+    </script>
+</body>
+</html>
